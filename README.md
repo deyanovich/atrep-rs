@@ -123,7 +123,9 @@ witness's slice on a `zyg-<id>`-tagged diaphane, blocks and
 even inline phrases split cleanly at cut points, headings and
 speech prefixes hoisted so they don't repeat. The TEI importer
 emits core milestones (scheme from resp, unit as a
-presentation genos).
+presentation genos). The scripture importers do the same under
+`--milestone-scheme`: a chapter's milestone carries the genos
+`chapter` and a verse's `verse`.
 
 Controlled vocabularies (spec v0.11): a dialektos may define
 named term sets with multilingual aliases, bound to a sim's

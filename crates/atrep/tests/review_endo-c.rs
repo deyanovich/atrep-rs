@@ -56,6 +56,12 @@ fn scheme_coordinates_agree_across_osis_and_usfm() {
         assert!(atd.contains("@(\"protestant:jhn.3.16\")"), "{atd}");
         assert!(!atd.contains("protestant:ps."), "{atd}");
         assert!(!atd.contains("protestant:john."), "{atd}");
+        // Each mark carries its unit as a genos, so a chapter
+        // and the first verse after it, which stand at one
+        // place, stay two kinds of mark.
+        assert!(atd.contains("@(\"protestant:psa.23\").chapter"), "{atd}");
+        assert!(atd.contains("@(\"protestant:psa.23.1\").verse"), "{atd}");
+        assert!(atd.contains("@(\"protestant:jhn.3.16\").verse"), "{atd}");
     }
     let usfm_kanon = kanon_of(&from_usfm, &tmp);
     let osis_kanon = kanon_of(&from_osis, &tmp);
@@ -83,7 +89,11 @@ fn scheme_never_builds_malformed_coordinates() {
     assert!(!atd.contains(".."), "{atd}");
     assert!(atd.contains("@|(1) The vision of Obadiah."), "{atd}");
     assert!(atd.contains("@(\"protestant:oba.1\")"), "{atd}");
-    assert!(atd.contains("@(\"protestant:oba.1.2\") Behold."), "{atd}");
+    assert!(atd.contains("@(\"protestant:oba.1\").chapter"), "{atd}");
+    assert!(
+        atd.contains("@(\"protestant:oba.1.2\").verse Behold."),
+        "{atd}"
+    );
 }
 
 const SECTIONS_OSIS: &str = r#"<?xml version="1.0"?>

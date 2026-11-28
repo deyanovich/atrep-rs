@@ -9610,10 +9610,18 @@ fn usfm_note_inlines(body: &str) -> Result<Vec<Inline>> {
 /// Rewrite at-usfm chapter/verse markers as CORE milestones with
 /// full-path values under a versification scheme (litokanon
 /// milestone model): the chapter monosim `@##(3)` becomes
-/// `@("scheme:jhn.3")` and the verse monosim `@|(16)` becomes
-/// `@("scheme:jhn.3.16")`. Opt-in (the default at-usfm surface
-/// and its round-trips are unchanged); book divisions and all
-/// other markup stay as-is.
+/// `@("scheme:jhn.3").chapter` and the verse monosim `@|(16)`
+/// becomes `@("scheme:jhn.3.16").verse`. The two marks were told
+/// apart by their sims and the core form has one spelling for
+/// both, so each carries its unit as a genos, as a TEI milestone
+/// carries its `unit`: a reader asks for the chapters of a scheme
+/// by the genos, and a chapter mark and the first verse mark
+/// after it, which stand at one place, stay two kinds of mark.
+/// Litosis strips the genos with every other presentation hint,
+/// so the coordinate's identity is the scheme and the value as
+/// before. Opt-in (the default at-usfm surface and its
+/// round-trips are unchanged); book divisions and all other
+/// markup stay as-is.
 pub fn usfm_apply_scheme(doc: &mut Document, scheme: &str) {
     // the bare page/section rename applies only when the doc has
     // no milestones already carrying the target scheme (else it
@@ -9702,7 +9710,10 @@ pub fn usfm_apply_scheme(doc: &mut Document, scheme: &str) {
                     *inl = Inline::Milestone {
                         scheme: scheme.to_string(),
                         value,
-                        ann: Annotations::default(),
+                        ann: Annotations {
+                            onym: None,
+                            genoses: vec!["verse".to_string()],
+                        },
                     };
                 }
                 Inline::Monosim { symbol, param, .. } if symbol == "##" && !param.is_empty() => {
@@ -9711,7 +9722,10 @@ pub fn usfm_apply_scheme(doc: &mut Document, scheme: &str) {
                     *inl = Inline::Milestone {
                         scheme: scheme.to_string(),
                         value,
-                        ann: Annotations::default(),
+                        ann: Annotations {
+                            onym: None,
+                            genoses: vec!["chapter".to_string()],
+                        },
                     };
                 }
                 Inline::Endo { content, .. } => {
